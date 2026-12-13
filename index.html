@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#263d35">
+<title>Literarium — Fichário literário</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--ink:#263d35;--moss:#49645a;--sage:#82978a;--paper:#f2efe4;--paper2:#e7e3d5;--line:#c9c8b8;--gold:#aa9362;--muted:#77796e;--shadow:0 12px 34px #1c302018}
+*{box-sizing:border-box}body{margin:0;background:#e9e8dc;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{background:var(--ink);color:#f5f0df;padding:18px max(22px,calc((100vw - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-size:25px;letter-spacing:.08em}.brand small{display:block;font:10px Arial,sans-serif;letter-spacing:.22em;color:#c6c9b9;margin-top:4px}
+header button{border:1px solid #87978b;background:transparent;color:#f5f0df;border-radius:4px;padding:9px 13px}
+main{max-width:1120px;margin:auto;padding:30px 22px 70px}
+.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.eyebrow{font:10px Arial,sans-serif;letter-spacing:.2em;color:var(--moss);text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,43px);font-weight:normal;margin:7px 0 5px} .sub{color:var(--muted);font-size:15px;margin:0}
+.primary{background:var(--moss);color:white;border:0;border-radius:4px;padding:12px 16px;box-shadow:var(--shadow)}
+.secondary{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:10px 13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.toolbar input{flex:1;min-width:180px}
+input,textarea,select{background:#faf8ef;border:1px solid var(--line);border-radius:3px;padding:11px;color:var(--ink);width:100%;outline-color:var(--sage)}
+textarea{min-height:90px;resize:vertical}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:17px}
+.book{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);min-height:230px;padding:19px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--moss)}
+.book .genre{font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+.book h2{font-size:24px;font-weight:normal;margin:22px 0 8px}.book p{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
+.bookfoot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;font:11px Arial,sans-serif;color:var(--muted)}
+.book button{border:0;background:transparent;color:var(--moss);text-decoration:underline;padding:0}
+.empty{grid-column:1/-1;text-align:center;padding:55px 20px;border:1px dashed var(--line);color:var(--muted);background:#f3f1e8}
+.hidden{display:none!important}
+.back{margin-bottom:20px}
+.bookhead{display:flex;justify-content:space-between;align-items:start;gap:18px;margin-bottom:20px}
+.bookhead h1{margin:5px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.characters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.person{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);padding:12px;cursor:pointer;transition:transform .15s}
+.person:hover{transform:translateY(-3px)}
+.portrait{height:190px;background:linear-gradient(135deg,#d9d8c8,#eeebdd);display:flex;align-items:center;justify-content:center;overflow:hidden;color:#899187;font-size:40px}
+.portrait img{width:100%;height:100%;object-fit:cover}.person h3{font-size:21px;font-weight:normal;margin:12px 4px 4px}.person .meta{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin:0 4px 6px}
+.person .snippet{font-size:13px;color:#666c61;margin:7px 4px 3px;line-height:1.4}
+.modal{position:fixed;inset:0;background:#18251fcc;display:flex;align-items:center;justify-content:center;padding:16px;z-index:5;overflow:auto}
+.dialog{background:var(--paper);width:min(680px,100%);max-height:94vh;overflow:auto;padding:23px;border:1px solid var(--gold);box-shadow:0 22px 70px #0005}
+.dialog h2{font-weight:normal;font-size:28px;margin:0 0 18px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field label{font:10px Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--moss)}.wide{grid-column:1/-1}
+.dialogfoot{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.profile{display:grid;grid-template-columns:minmax(180px, .8fr) 1.2fr;gap:22px}
+.profile .portrait{height:280px}.profile h2{font-size:34px;margin:0 0 5px}.profile p{line-height:1.55;white-space:pre-wrap}.sectionlabel{font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--moss);margin:18px 0 5px}
+.note{background:#e8e5d8;border-left:3px solid var(--gold);padding:12px;margin-top:15px;font-size:14px;white-space:pre-wrap}
+.small{font:11px Arial,sans-serif;color:var(--muted)}
+footer{text-align:center;color:#8b8c7e;font:11px Arial,sans-serif;padding:20px}
+@media(max-width:600px){header{padding:15px 17px}.brand{font-size:21px}main{padding:23px 16px 50px}.hero{align-items:start;flex-direction:column}.bookhead{flex-direction:column}.formgrid,.profile{grid-template-columns:1fr}.profile .portrait{height:240px}.dialog{padding:17px}.characters{grid-template-columns:repeat(2,minmax(0,1fr))}.person{padding:8px}.portrait{height:150px}.person h3{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="brand">LITERARIUM<small>FICHÁRIO DE LEITURA</small></div><div><button id="exportBtn">Exportar biblioteca</button> <button id="importBtn">Importar</button><input id="importFile" type="file" accept="application/json" hidden></div></header>
+<main>
+<section id="libraryView">
+ <div class="hero"><div><div class="eyebrow">Arquivo pessoal de leitura</div><h1>Minha biblioteca</h1><p class="sub">Livros, personagens e as suas próprias descobertas.</p></div><button class="primary" id="addBook">＋ Novo livro</button></div>
+ <div class="toolbar"><input id="bookSearch" placeholder="Pesquisar na biblioteca…"></div>
+ <div class="shelf" id="bookShelf"></div>
+</section>
+<section id="bookView" class="hidden">
+ <button class="secondary back" id="backBtn">← Minha biblioteca</button>
+ <div class="bookhead"><div><div class="eyebrow">Fichário do romance</div><h1 id="bookTitle"></h1><p class="sub" id="bookSubtitle"></p></div><div class="actions"><button class="secondary" id="editBook">Editar livro</button><button class="primary" id="addPerson">＋ Nova ficha</button></div></div>
+ <div class="toolbar"><input id="personSearch" placeholder="Pesquisar personagens…"></div>
+ <div class="characters" id="peopleGrid"></div>
+</section>
+</main>
+<footer>Um arquivo de leitura feito para guardar o que você descobre, no seu próprio ritmo.</footer>
+<div class="modal hidden" id="modal"><div class="dialog" id="dialog"></div></div>
+<script>
+const $=s=>document.querySelector(s);
+let data=JSON.parse(localStorage.getItem('literarium-data')||'{"books":[]}'), activeBook=null;
+const save=()=>localStorage.setItem('literarium-data',JSON.stringify(data));
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const book=()=>data.books.find(b=>b.id===activeBook);
+function showLibrary(){activeBook=null;$('#libraryView').classList.remove('hidden');$('#bookView').classList.add('hidden');renderBooks()}
+function renderBooks(){let q=$('#bookSearch').value.toLowerCase();let list=data.books.filter(b=>(b.title+' '+(b.author||'')).toLowerCase().includes(q));$('#bookShelf').innerHTML=list.length?list.map(b=>`<article class="book"><div class="genre">${esc(b.genre||'Obra literária')}</div><h2>${esc(b.title)}</h2><p>${esc(b.author||'Autor não informado')}</p><div class="bookfoot"><span>${(b.people||[]).length} ${(b.people||[]).length===1?'personagem':'personagens'}</span><button data-open="${b.id}">Abrir fichário →</button></div></article>`).join(''):`<div class="empty"><div style="font-size:30px;margin-bottom:10px">❧</div><b>${data.books.length?'Nenhum livro encontrado':'Sua biblioteca começa aqui.'}</b><p>Adicione um livro para criar seu primeiro fichário.</p></div>`}
+function openBook(id){activeBook=id;$('#libraryView').classList.add('hidden');$('#bookView').classList.remove('hidden');$('#personSearch').value='';renderBook()}
+function renderBook(){let b=book();if(!b)return showLibrary();$('#bookTitle').textContent=b.title;$('#bookSubtitle').textContent=[b.author,b.year].filter(Boolean).join(' · ')||'Seu fichário de personagens';let q=$('#personSearch').value.toLowerCase(),ps=(b.people||[]).filter(p=>(p.name+' '+p.role+' '+p.notes).toLowerCase().includes(q));$('#peopleGrid').innerHTML=ps.length?ps.map(p=>`<article class="person" data-person="${p.id}"><div class="portrait">${p.image?`<img src="${p.image}" alt="">`:'❧'}</div><h3>${esc(p.name)}</h3><div class="meta">${esc(p.role||'Personagem')}</div><p class="snippet">${esc(p.description||'Ficha ainda em construção.')}</p></article>`).join(''):`<div class="empty" style="grid-column:1/-1"><div style="font-size:30px">❧</div><b>${(b.people||[]).length?'Nenhum personagem encontrado':'Este fichário está vazio.'}</b><p>Crie uma ficha para cada personagem que encontrar durante a leitura.</p></div>`}
+function modal(content){$('#dialog').innerHTML=content;$('#modal').classList.remove('hidden')}
+function closeModal(){$('#modal').classList.add('hidden')}
+function bookForm(existing){let b=existing||{};modal(`<h2>${b.id?'Editar livro':'Novo livro'}</h2><div class="formgrid"><div class="field wide"><label>Título</label><input id="fTitle" value="${esc(b.title)}" placeholder="Ex.: Orgulho e Preconceito"></div><div class="field"><label>Autor</label><input id="fAuthor" value="${esc(b.author)}" placeholder="Nome do autor"></div><div class="field"><label>Ano (opcional)</label><input id="fYear" value="${esc(b.year)}" placeholder="1813"></div><div class="field wide"><label>Categoria ou edição (opcional)</label><input id="fGenre" value="${esc(b.genre)}" placeholder="Romance, edição Penguin…"></div></div><div class="dialogfoot"><button class="secondary" id="cancel">Cancelar</button><button class="primary" id="saveBook">Guardar livro</button></div>`);$('#cancel').onclick=closeModal;$('#saveBook').onclick=()=>{let title=$('#fTitle').value.trim();if(!title){$('#fTitle').focus();return}if(b.id)Object.assign(b,{title,author:$('#fAuthor').value,year:$('#fYear').value,genre:$('#fGenre').value});else data.books.push({id:crypto.randomUUID(),title,author:$('#fAuthor').value,year:$('#fYear').value,genre:$('#fGenre').value,people:[]});save();closeModal();b.id?renderBook():renderBooks()}}
+function personForm(existing){let p=existing||{};let image=p.image||'';modal(`<h2>${p.id?'Editar ficha':'Nova ficha de personagem'}</h2><div class="formgrid"><div class="field wide"><label>Nome do personagem</label><input id="pName" value="${esc(p.name)}" placeholder="Nome"></div><div class="field"><label>Função / identificação</label><input id="pRole" value="${esc(p.role)}" placeholder="Ex.: protagonista"></div><div class="field"><label>Página em que apareceu</label><input id="pPage" value="${esc(p.page)}" placeholder="Ex.: 23"></div><div class="field wide"><label>Retrato ou imagem</label><input id="pImage" type="file" accept="image/*"><div class="small">${image?'Imagem já adicionada. Escolha outra para substituir.':'Adicione uma imagem do seu dispositivo.'}</div></div><div class="field wide"><label>Descrição / aparência</label><textarea id="pDesc" placeholder="O que você sabe até agora?">${esc(p.description)}</textarea></div><div class="field wide"><label>Personalidade</label><textarea id="pPersonality" placeholder="Impressões que você teve…">${esc(p.personality)}</textarea></div><div class="field wide"><label>Relações com outros personagens</label><textarea id="pRelations" placeholder="Família, amizades, vínculos…">${esc(p.relations)}</textarea></div><div class="field wide"><label>Suas observações</label><textarea id="pNotes" placeholder="Anotações pessoais, dúvidas e hipóteses…">${esc(p.notes)}</textarea></div></div><div class="dialogfoot"><button class="secondary" id="cancel">Cancelar</button><button class="primary" id="savePerson">Guardar ficha</button></div>`);$('#cancel').onclick=closeModal;$('#savePerson').onclick=()=>{let name=$('#pName').value.trim();if(!name){$('#pName').focus();return}let file=$('#pImage').files[0],finish=img=>{let obj={id:p.id||crypto.randomUUID(),name,role:$('#pRole').value,page:$('#pPage').value,description:$('#pDesc').value,personality:$('#pPersonality').value,relations:$('#pRelations').value,notes:$('#pNotes').value,image:img};let arr=book().people||(book().people=[]),idx=arr.findIndex(x=>x.id===p.id);if(idx>=0)arr[idx]=obj;else arr.push(obj);save();closeModal();renderBook()};if(file){let r=new FileReader();r.onload=()=>finish(r.result);r.readAsDataURL(file)}else finish(image)}}
+function showPerson(id){let p=book().people.find(x=>x.id===id);if(!p)return;modal(`<div class="profile"><div><div class="portrait">${p.image?`<img src="${p.image}" alt="">`:'❧'}</div><div class="small" style="margin-top:8px">PÁGINA ${esc(p.page||'—')}</div></div><div><div class="eyebrow">${esc(p.role||'Personagem')}</div><h2>${esc(p.name)}</h2><div class="sectionlabel">Descrição / aparência</div><p>${esc(p.description||'Ainda não preenchido.')}</p><div class="sectionlabel">Personalidade</div><p>${esc(p.personality||'Ainda não preenchido.')}</p><div class="sectionlabel">Relações</div><p>${esc(p.relations||'Ainda não preenchido.')}</p><div class="sectionlabel">Observações pessoais</div><div class="note">${esc(p.notes||'Nenhuma observação ainda.')}</div></div></div><div class="dialogfoot"><button class="secondary" id="deletePerson">Excluir ficha</button><div><button class="secondary" id="closeProfile">Fechar</button> <button class="primary" id="editPerson">Editar</button></div></div>`);$('#closeProfile').onclick=closeModal;$('#editPerson').onclick=()=>personForm(p);$('#deletePerson').onclick=()=>{if(confirm('Excluir esta ficha?')){book().people=book().people.filter(x=>x.id!==id);save();closeModal();renderBook()}}}
+$('#addBook').onclick=()=>bookForm();$('#bookSearch').oninput=renderBooks;$('#backBtn').onclick=showLibrary;$('#addPerson').onclick=()=>personForm();$('#personSearch').oninput=renderBook;$('#editBook').onclick=()=>bookForm(book());
+$('#bookShelf').addEventListener('click',e=>{let b=e.target.closest('[data-open]');if(b)openBook(b.dataset.open)});
+$('#peopleGrid').addEventListener('click',e=>{let p=e.target.closest('[data-person]');if(p)showPerson(p.dataset.person)});
+$('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))closeModal()});
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='literarium-biblioteca.json';a.click();URL.revokeObjectURL(a.href)};
+$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.books))throw 0;if(confirm('A importação substituirá a biblioteca atual. Continuar?')){data=d;save();showLibrary()}}catch{alert('Arquivo inválido.')}e.target.value=''};r.readAsText(f)};
+renderBooks();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body></html>

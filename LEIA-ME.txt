@@ -1,0 +1,9 @@
+LITERARIUM — Fichário literário
+
+Para testar:
+1. Abra index.html no navegador (a versão local funciona e guarda os dados no navegador).
+2. Para instalar como PWA, publique a pasta em um serviço HTTPS estático ou rode um servidor local.
+3. No Android/Chrome, abra o endereço publicado e escolha "Instalar app" ou "Adicionar à tela inicial".
+
+Os dados ficam no armazenamento local do navegador. Use "Exportar biblioteca" regularmente para manter uma cópia JSON.
+Imagens são guardadas junto das fichas no armazenamento local. Evite imagens enormes para não ocupar muito espaço.

@@ -1,0 +1,9 @@
+{
+  "name": "Literarium — Fichário literário",
+  "short_name": "Literarium",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#e9e8dc",
+  "theme_color": "#263d35",
+  "description": "Seu fichário pessoal de livros e personagens."
+}
